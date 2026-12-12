@@ -32,7 +32,7 @@ form.addEventListener("submit", (event) => {
     if (!value) {
       errors.set(field.id, `${field.labels[0].textContent} is required.`);
     } else if (field.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-      errors.set(field.id, "Enter a valid email address.");
+      errors.set(field.id, "Enter email address in the format name@example.com.");
     }
   }
 
