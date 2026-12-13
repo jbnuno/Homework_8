@@ -10,7 +10,7 @@
 
 <body>
   <main>
-    <h1>Contact us</h1>
+    <h1>Contact me</h1>
     <p class="intro">Send me a message and I'll get back to you.</p>
 
     <form id="contact-form" novalidate>
@@ -44,10 +44,22 @@
       <p id="success-message" role="status" hidden></p>
     </form>
 
-    <br><button type="fetch-btn" id="fetch-btn">Click For A Cute Cat</button>
-    <div>
-      <pre id="output"></pre>
-    </div>
+    <section class="cat-tools" aria-labelledby="cat-tools-heading">
+      <h2 id="cat-tools-heading">Cat tools</h2>
+      <button type="button" id="fetch-btn">Click for a cute cat</button>
+      <div>
+        <pre id="output"></pre>
+      </div>
+
+      <div class="dynamic-list">
+        <label for="mood-input">Add a cat mood</label>
+        <div class="list-controls">
+          <input id="mood-input" type="text" placeholder="Example: sleepy">
+          <button type="button" id="add-mood-btn">Add mood</button>
+        </div>
+        <ul id="mood-list" aria-live="polite"></ul>
+      </div>
+    </section>
   </main>
 
   <script src="script.js" defer></script>

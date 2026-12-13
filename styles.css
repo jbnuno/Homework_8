@@ -68,6 +68,11 @@ textarea:focus {
   border-color: #315fc5;
 }
 
+#mood-input:not(:placeholder-shown) {
+  outline: 4px solid #006b2e;
+  outline-offset: 2px;
+}
+
 [aria-invalid="true"] {
   border-color: #b42318;
 }
@@ -120,9 +125,59 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
+.cat-tools {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #dce3ee;
+}
+
+.cat-tools h2 {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+.dynamic-list {
+  margin-top: 1.5rem;
+}
+
+.list-controls {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.list-controls input {
+  flex: 1;
+  min-width: 0;
+}
+
+#mood-list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#mood-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #dce3ee;
+  border-radius: 0.45rem;
+}
+
+#mood-list button {
+  flex: none;
+  padding: 0.45rem 0.65rem;
+  background: #7a1b13;
+}
+
 img {
   display: block;
-  width: 500px;
+  width: 100%;
+  max-width: 500px;
   height: 300px;
   object-fit: cover;
   border-radius: 12px;

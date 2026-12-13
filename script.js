@@ -4,7 +4,6 @@ const errorSummary = document.querySelector("#error-summary");
 const successMessage = document.querySelector("#success-message");
 const errors = new Map();
 
-
 function renderErrors() {
   for (const field of fields) {
     const message = errors.get(field.id) || "";
@@ -69,19 +68,15 @@ form.addEventListener("input", (event) => {
 
 const fetchBtn = document.querySelector("#fetch-btn");
 const output = document.querySelector("#output");
-const apiKey = "live_gliobQtJfYbm64zv9VrypIn4OjmKV89PkUW0hDoxp57JYuX1IQuO274HnUkSjgcl";
 const url = "https://api.thecatapi.com/v1/images/search";
 
 async function fetchCatImage() {
   output.textContent = "Loading...";
+  fetchBtn.textContent = "Finding a cat...";
 
   try {
     const response = await fetch(url, {
-      method: "GET",
-      headers: {
-        "x-api-key": apiKey,
-        "Content-Type": "application/json"
-      }
+      method: "GET"
     });
 
     if (!response.ok) {
@@ -89,10 +84,65 @@ async function fetchCatImage() {
     }
 
     const data = await response.json();
-    output.innerHTML = `<img src="${data[0].url}" alt="Random cat">`;
+    const catImage = document.createElement("img");
+    catImage.src = data[0].url;
+    catImage.alt = "Random cat";
+    output.replaceChildren(catImage);
+    fetchBtn.textContent = "Show me another cat";
   } catch (error) {
     output.textContent = `Error: ${error.message}`;
+    fetchBtn.textContent = "Try again";
   }
 }
 
 fetchBtn.addEventListener("click", fetchCatImage);
+
+const moodInput = document.querySelector("#mood-input");
+const addMoodButton = document.querySelector("#add-mood-btn");
+const moodList = document.querySelector("#mood-list");
+
+moodInput.addEventListener("input", () => {
+  const inputLength = moodInput.value.length;
+  const greenAmount = Math.min(inputLength * 12, 180);
+  moodInput.style.borderColor = inputLength > 0
+    ? `rgb(${75 - greenAmount / 3}, ${120 + greenAmount}, 160)`
+    : "";
+  moodInput.style.backgroundColor = inputLength > 0 ? "#f1fbf4" : "";
+});
+
+function addMood() {
+  const mood = moodInput.value.trim();
+  if (!mood) {
+    moodInput.focus();
+    return;
+  }
+
+  const listItem = document.createElement("li");
+  const moodText = document.createElement("span");
+  const removeButton = document.createElement("button");
+
+  moodText.textContent = mood;
+  removeButton.type = "button";
+  removeButton.textContent = "Remove";
+  removeButton.setAttribute("aria-label", `Remove ${mood}`);
+  removeButton.addEventListener("click", () => {
+    listItem.remove();
+  });
+
+  listItem.appendChild(moodText);
+  listItem.appendChild(removeButton);
+  moodList.appendChild(listItem);
+
+  moodInput.value = "";
+  moodInput.style.borderColor = "";
+  moodInput.style.backgroundColor = "";
+  moodInput.focus();
+}
+
+addMoodButton.addEventListener("click", addMood);
+moodInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    addMood();
+  }
+});
